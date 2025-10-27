@@ -14,13 +14,13 @@ export default class EditPatientComponent extends Component {
             gender: 'Male',
             email: '',
             bornDate: null,
-            city: 'Ankara',
+            city: '',
+            phoneNo: '',
             status: 1,
             cities: []
         }
-        this.loadPatient();
         this.loadPatient = this.loadPatient.bind(this);
-        this.getAllCities();
+        this.getAllCities = this.getAllCities.bind(this);
     }
     getAllCities() {
         PatientService.getCities().then(res => {
@@ -40,38 +40,33 @@ export default class EditPatientComponent extends Component {
                 name: p.name,
                 lastname: p.lastname,
                 email: p.email,
-                phoneNo: p.phoneNo,
-                bornDate: p.bornDate,
+                phoneNo: p.phoneNo || '',
+                bornDate: p.bornDate || null,
                 gender: p.gender,
-                city: p.city,
+                city: p.city || '',
                 status: p.status,
             });
         });
     }
     editPatient = (e) => {
         e.preventDefault();
-        let patient = this.state;
-        patient['patientid'] = window.localStorage.getItem("patientId");
+        let patient = { ...this.state };
+        patient.patientid = window.localStorage.getItem("patientId");
         PatientService.editPatient(patient).then(res => {
             this.props.history.push('/patients');
             alertify.success("Updated patient is ok");
         });
     }
     onChangeData(type, data) {
-        const stateData = this.state;
-        stateData[type] = data;
-        this.setState({ stateData });
+        this.setState({ [type]: data });
     }
     render() {
-        let bornDate = new Date();
-
-        if (this.state.bornDate !== null)
-            bornDate = new Date(this.state.bornDate.toString());
+        const bornDate = this.state.bornDate ? new Date(this.state.bornDate.toString()) : null;
         const isWeekday = date => {
             const day = date.getDay(date);
             return day !== 0 && day !== 6;
         };
-        let {name, lastname,phoneNo, email, gender, city} = this.state;
+    let {name, lastname,phoneNo, email, gender, city} = this.state;
         return (
             <div className="row">
                 <div className="col-lg-7">
@@ -125,11 +120,13 @@ export default class EditPatientComponent extends Component {
                         </div>
                         <div className="form-group">
                             <label>City:</label>
-                            <select className="form-control" value={city} onChange={e => this.onChangeData('city', e.target.value)}>
-                                {this.state.cities.map(c =>
-
-                                    <option key={c} value={c}>{c}</option>
-                                )}
+                            <select className="form-control" value={city || ''} onChange={e => this.onChangeData('city', e.target.value)}>
+                                <option value="">-- Select city --</option>
+                                {this.state.cities.map(c => {
+                                    // format enum value like NEW_DELHI -> New Delhi
+                                    const formatted = c.toString().replace(/_/g, ' ').toLowerCase().split(' ').map(s => s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
+                                    return (<option key={c} value={c}>{formatted}</option>)
+                                })}
                             </select>
                         </div>
                         <button className="btn btn-success" onClick={this.editPatient}>Update</button>

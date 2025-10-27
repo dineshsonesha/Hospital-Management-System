@@ -1,6 +1,7 @@
 import React, { Component } from 'react'
 import Moment from 'react-moment'
 import { withRouter } from 'react-router'
+import { formatEnumLabel } from '../../utils/format';
 
 class ProblemDetail extends Component {
     
@@ -25,7 +26,7 @@ class ProblemDetail extends Component {
                     <ul className="text-left list-group list-group-flush">
                         <li className="list-group-item"><b>Problem Name : </b>{this.props.problemName}</li>
                         <li className="list-group-item"><b>Problem Detail : </b>{this.props.problemDetail}</li>
-                        <li className="list-group-item"><b>Problem Status : </b>{this.props.problemStatus}</li>
+                        <li className="list-group-item"><b>Problem Status : </b>{formatEnumLabel(this.props.problemStatus)}</li>
                         <li className="list-group-item"><b>Creation Date (Y/M/D H/M) : </b>
                             <Moment format="YYYY / MM / DD  HH:mm">{this.props.creationDate}</Moment>
                         </li>

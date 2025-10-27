@@ -19,7 +19,7 @@ export default class ProblemFormComponent extends Component {
             problemName: '',
             problemDetail: '',
             creationDate: new Date(),
-            problemStatus: 'AYAKTA',
+            problemStatus: 'OUTPATIENT',
             pid: props.match.params.patientid,
 
             status: 1,
@@ -38,7 +38,9 @@ export default class ProblemFormComponent extends Component {
         ProblemService.getProblemStatus().then(res => {
             this.setState({ problemStatuses: res.data });
             for (var i = 0; i < this.state.problemStatuses.length; i++) {
-                statuses.push({ value: this.state.problemStatuses[i], label: this.state.problemStatuses[i] })
+                const raw = this.state.problemStatuses[i].toString();
+                const formatted = raw.replace(/_/g, ' ').toLowerCase().split(' ').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
+                statuses.push({ value: raw, label: formatted });
             }
         });
     }
@@ -62,31 +64,40 @@ export default class ProblemFormComponent extends Component {
     addProblem = () => {
         if (this.state.problemName === '' || this.state.problemDetail === '') {
             AlertifyService.alert("Fill in the blanks");
-        } else {
-            if (this.state.patientid != null) { 
-                let newProblem = this.state;
-                newProblem['status'] = 1;
-                newProblem['pid'] = this.state.patientid;
-                ProblemService.add(newProblem).then(res => {
-                    // let data = res.data;
-                    this.setState({ 
-                            problemName: '',
-                            problemDetail: '',
-                            problemStatus: 'AYAKTA',
-                            creationDate: new Date() 
-                    });
-                    AlertifyService.successMessage("Saving problem for related patient is ok.. ");
-                    this.viewPatient(this.state.patientid);
-                });
-            } else {
-                AlertifyService.alert("There is no patient..");
-            }
+            return;
         }
+        if (!this.state.patientid) {
+            AlertifyService.alert("There is no patient..");
+            return;
+        }
+
+        const newProblem = {
+            problemName: this.state.problemName,
+            problemDetail: this.state.problemDetail,
+            problemStatus: this.state.problemStatus,
+            creationDate: this.state.creationDate,
+            status: 1,
+            pid: this.state.patientid
+        };
+
+        ProblemService.add(newProblem).then(res => {
+            this.setState({
+                problemName: '',
+                problemDetail: '',
+                problemStatus: 'OUTPATIENT',
+                creationDate: new Date()
+            });
+            AlertifyService.successMessage("Saving problem for related patient is ok.. ");
+            this.viewPatient(this.state.patientid);
+        }).catch(err => {
+            console.error(err);
+            AlertifyService.alert('Error saving problem');
+        });
     }
     onChangeData(type, e) {
-        const addproblem = this.state;
-        addproblem[type] = e;
-        this.setState({ addproblem });
+        // Accept either raw value or event value depending on caller
+        const value = (e && e.target) ? e.target.value : e;
+        this.setState({ [type]: value });
     }
     render() {
         let { problemName, problemDetail, problemStatus, creationDate } = this.state;

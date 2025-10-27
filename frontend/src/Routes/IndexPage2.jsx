@@ -6,7 +6,7 @@ export default class IndexPage2 extends Component {
     constructor(props) {
         super(props);
         this.state = {
-            /* meal : {code: this.props.match.params.code, name: 'Mantı', price: 12, photo: 'text', detail: 'Süper bi yemek!',
+            /* meal : {code: this.props.match.params.code, name: 'Dumplings', price: 12, photo: 'text', detail: 'A great meal!',
                      creationDate: moment(new Date()).format('YYYY-MM-DD')}*/
             meal: {
                 code: '',

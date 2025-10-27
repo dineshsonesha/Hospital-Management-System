@@ -42,7 +42,7 @@ public class Problem{
 	private String problemName;
 	private String problemDetail;
 
-	@Enumerated(EnumType.STRING)
+	@jakarta.persistence.Convert(converter = com.example.demo.converter.ProblemStatusConverter.class)
 	private ProblemStatus problemStatus;
 	private int status;
 	private Long patientid;

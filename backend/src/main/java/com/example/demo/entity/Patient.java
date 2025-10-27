@@ -4,8 +4,7 @@ import com.example.demo.entity.enums.City;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+// Enum mapping handled via converter
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -40,7 +39,7 @@ public class Patient {
 	private Date bornDate;
 	private String gender;
 	
-	@Enumerated(EnumType.ORDINAL)
+	@jakarta.persistence.Convert(converter = com.example.demo.converter.CityConverter.class)
 	private City city;
 
 	@Column(name = "email", unique = true)

@@ -38,8 +38,7 @@ public class ProblemController {
 	}
 
 	@GetMapping("/find-all-by-patientid/{patientid}")
-	public ResponseEntity<List<ProblemDtoForPatientSingleDto>> getAllProblem(@PathVariable(name = "patientid", required = true) Long patientid)
-			throws NotFoundException {
+	public ResponseEntity<List<ProblemDtoForPatientSingleDto>> getAllProblem(@PathVariable(name = "patientid", required = true) Long patientid) {
 		return ResponseEntity.ok(problemService.findAllByPatientid(patientid));
 	}
 	@PostMapping

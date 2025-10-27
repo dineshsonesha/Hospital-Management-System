@@ -8,6 +8,7 @@ import ProblemService from '../../../services/ProblemService';
 import AlertifyService from '../../../services/AlertifyService';
 import { withRouter } from 'react-router'; 
 import ProblemDetailModal from '../../BasicComponent/ProblemDetailModal';
+import { formatEnumLabel } from '../../../utils/format';
 
 let filterAllProblem = [];
 let filters = ["problemName", "problemStatus"];
@@ -105,7 +106,7 @@ class ProblemsComponent extends Component {
                                     <td>{problem.problemName}</td>
                                     <td>{this.limitingPatientDetail(problem.problemDetail)}</td>
 
-                                    <td>{problem.problemStatus}</td>
+                                    <td>{formatEnumLabel(problem.problemStatus)}</td>
                                     <td>
                                         <Moment format="YYYY/MM/DD HH:mm">
                                             {problem.creationDate}

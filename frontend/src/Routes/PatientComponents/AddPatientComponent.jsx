@@ -52,7 +52,7 @@ class AddPatientComponent extends Component {
                     else console.log(error.message);
                 });
         } else
-            AlertifyService.alert(' * işaretli alanları doldurunuz...');
+            AlertifyService.alert('Please fill in the fields marked with *');
     }
     onChangeData(type, data) {
         const stateData = this.state;
@@ -78,7 +78,7 @@ class AddPatientComponent extends Component {
                     <hr />
                 </div>
                 <div className="col-sm-8">
-                    <h2 className="text-center">ADD PATİENT</h2>
+                    <h2 className="text-center">ADD PATIENT</h2>
                     <form>
                         <div className="form-group">
                             <label>Name *</label>

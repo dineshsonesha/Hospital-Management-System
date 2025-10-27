@@ -4,12 +4,12 @@ import ApiService from "./ApiService";
 const PROBLEM_API_BASE_URL = '/problem';
 const PROBLEM_STATUS = '/status';
 const FIND_ALL = '/find-all-by-patientid/';
-const PROBLEM_WİTH_PROBLEMID = '/find-by-problemid/';
+const PROBLEM_WITH_PROBLEMID = '/find-by-problemid/';
 
 class ProblemService {
 
     getProblem(problemid) {
-        return ApiService.getAll(PROBLEM_API_BASE_URL + PROBLEM_WİTH_PROBLEMID + problemid);
+        return ApiService.getAll(PROBLEM_API_BASE_URL + PROBLEM_WITH_PROBLEMID + problemid);
     }
 
     getAllByPatientId(patientId) {
