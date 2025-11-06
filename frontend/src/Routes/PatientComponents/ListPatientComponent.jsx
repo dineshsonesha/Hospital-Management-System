@@ -1,15 +1,14 @@
 import React, { Component } from 'react'
 import PatientService from '../../services/PatientService';
-import "@material/react-checkbox/dist/checkbox.css";
-import Checkbox from '@material/react-checkbox';
 import "alertifyjs/build/css/themes/default.min.css";
 import "alertifyjs/build/css/themes/bootstrap.min.css";
 import "alertifyjs/build/css/alertify.min.css";
 import "../../Assets/css/ListPatientComponent.css"
 // import Modal from 'react-modal'; 
 import * as alertify from 'alertifyjs';
+import Checkbox from '@mui/material/Checkbox';
 
-import Moment from 'react-moment';
+import moment from 'moment';
 import PatientDetailModal from '../BasicComponent/PatientDetailModal';
 
 const items = [
@@ -34,13 +33,13 @@ class ListPatientComponent extends Component {
             message: null,
             indeterminate: false,
             filters: [],
-            patient:{}
+            patient: {}
         }
-        this.reloadPatientList = this.reloadPatientList.bind(this); 
+        this.reloadPatientList = this.reloadPatientList.bind(this);
     }
     componentDidMount() {
         this.reloadPatientList();
-    } 
+    }
 
     reloadPatientList() {
         PatientService.getPatients().then((res) => {
@@ -61,7 +60,7 @@ class ListPatientComponent extends Component {
             cancel => { alertify.error('Cancel'); }
         ).set({ title: "Attention" }).set({ transition: 'slide' }).show();
     }
-    editPatient(id) { 
+    editPatient(id) {
         alertify.confirm(
             "Are you sure to edit this patient.",
             ok => {
@@ -123,8 +122,8 @@ class ListPatientComponent extends Component {
             if (index !== -1) { filterArray.splice(index, 1); }
         }
     }
-    viewPatientQuickly(patient){
-        this.setState({patient});
+    viewPatientQuickly(patient) {
+        this.setState({ patient });
     }
     render() {
         return (
@@ -134,7 +133,7 @@ class ListPatientComponent extends Component {
                         className="btn btn-warning"
                         onClick={() => this.addPatient()}>
                         Add Patient
-                        </button>
+                    </button>
                     <hr />
                 </div>
                 <div className="col-lg-6" >
@@ -167,10 +166,8 @@ class ListPatientComponent extends Component {
                                         {/* {patient.patientid} */}
                                         <td>{patient.email}</td>
                                         <td>
-                                            {patient.bornDate !== null ?
-                                                <Moment format="YYYY/MM/DD HH:mm">
-                                                    {patient.bornDate}
-                                                </Moment>
+                                            {patient.bornDate !== null
+                                                ? moment(patient.bornDate).format("YYYY/MM/DD HH:mm")
                                                 : null}
                                         </td>
                                         <td>{patient.city}</td>

@@ -1,9 +1,8 @@
 import React, { Component } from 'react'
 import ProblemService from '../../../services/ProblemService'
-//import Moment from 'react-moment';
+// import Moment from 'moment';
 import PatientDetail from '../../BasicComponent/PatientDetail';
 import ProblemDetail from '../../BasicComponent/ProblemDetail';
-import "@material/react-checkbox/dist/checkbox.css";
 import AlertifyService from '../../../services/AlertifyService';
 import ReceipesComponent from "../ReceipeComponent/ReceipesComponent";
 

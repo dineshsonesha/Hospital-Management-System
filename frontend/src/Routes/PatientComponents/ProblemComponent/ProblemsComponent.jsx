@@ -1,9 +1,8 @@
 import React, { Component } from 'react'
-import Moment from 'react-moment';
+import moment from 'moment';
 import * as alertify from 'alertifyjs';
 import "alertifyjs/build/css/alertify.css";
 import "alertifyjs/build/css/themes/default.css";
-import "@material/react-checkbox/dist/checkbox.css";
 import ProblemService from '../../../services/ProblemService';
 import AlertifyService from '../../../services/AlertifyService';
 import { withRouter } from 'react-router'; 
@@ -108,9 +107,7 @@ class ProblemsComponent extends Component {
 
                                     <td>{formatEnumLabel(problem.problemStatus)}</td>
                                     <td>
-                                        <Moment format="YYYY/MM/DD HH:mm">
-                                            {problem.creationDate}
-                                        </Moment>
+                                        {moment(problem.createdDate).format("YYYY/MM/DD HH:mm")}
                                     </td>
                                     <td>
                                         <div className="btn-group" role="group">

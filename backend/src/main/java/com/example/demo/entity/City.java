@@ -1,6 +1,5 @@
 package com.example.demo.entity;
 
-// English-only city enum (Indian cities) - used for frontend dropdowns and DTOs.
 public enum City {
 	NEW_DELHI,
 	MUMBAI,

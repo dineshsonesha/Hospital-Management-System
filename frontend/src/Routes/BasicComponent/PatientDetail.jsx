@@ -79,7 +79,7 @@ class PatientDetail extends Component {
                         <li className="list-group-item"><b>City : </b>{this.props.city}</li>
                         <li className="list-group-item"><b>Gender : </b>{this.props.gender}</li>
                         {this.props.showButtons?
-                        <li className="list-group-item">
+                        <li className="list-group-item ">
                             <button
                                 className="btn btn-sm btn-success"
                                 onClick={() => this.editPatient(this.props.patientid)} >
